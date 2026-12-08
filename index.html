@@ -4,97 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aqui Pertinho — o lanche do seu bairro</title>
-<meta name="description" content="Aqui Pertinho: o lanche do seu bairro que você talvez não conhece. Peça direto da lanchonete, sem intermediário.">
+<meta name="description" content="Aqui Pertinho: o lanche do seu bairro que você talvez não conhece. Encontre lanchonetes perto de você e peça direto pelo WhatsApp.">
 <meta name="theme-color" content="#ffc107">
 <meta property="og:title" content="Aqui Pertinho — o lanche do seu bairro">
-<meta property="og:description" content="O lanche do seu bairro que você talvez não conhece. Peça direto da loja.">
+<meta property="og:description" content="O lanche do seu bairro que você talvez não conhece. Peça direto da loja pelo WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffc107'/%3E%3Cpath d='M32 12c-8.3 0-15 6.5-15 14.6C17 38 32 52 32 52s15-14 15-25.4C47 18.5 40.3 12 32 12z' fill='%23111111'/%3E%3Cpath d='M24 30l8-7 8 7v8H24z' fill='%23ffc107'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#111111;--brand2:#3d2e00;--yel:#ffc107;--cream:#ffffff;--ink:#111111;--muted:#5f5f5f;--line:#ececec;--card:#fff;--ok:#15803d;--off:#b91c1c}
+:root{--yel:#ffc107;--ink:#111;--muted:#5f5f5f;--line:#ececec;--ok:#15803d;--off:#b91c1c;--soft:#fff6d6}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit}
+button,input,select,textarea{font-family:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header{background:var(--yel);color:#111;padding:22px 0 26px;position:relative;overflow:hidden}
-header .wrap{position:relative}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{width:48px;height:48px;border-radius:14px;background:#111;display:flex;align-items:center;justify-content:center;flex:none}
-.brand h1{font-family:'Baloo 2',sans-serif;font-size:34px;line-height:1;margin:0;letter-spacing:-.5px}
-.slogan{font-size:17px;margin:12px 0 0;color:#3a2f00;max-width:560px;line-height:1.4}
-.slogan b{color:#000}
-.search{margin-top:18px;display:flex;background:#fff;border-radius:14px;border:2px solid #111;box-shadow:0 6px 0 #111;overflow:hidden}
-.search input{flex:1;border:0;padding:15px 16px;font-size:16px;font-family:inherit;outline:none;min-width:0;color:var(--ink)}
-.search select{border:0;border-left:1px solid var(--line);padding:0 12px;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;max-width:42%}
+header{background:var(--yel);color:#111;padding:18px 0 22px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:14px;background:#111;display:flex;align-items:center;justify-content:center;flex:none}
+.brand b{font-family:'Baloo 2',sans-serif;font-size:32px;line-height:1;letter-spacing:-.5px}
+.hlink{font-weight:800;font-size:14px;text-decoration:none;background:#111;color:var(--yel);border-radius:12px;padding:10px 14px;white-space:nowrap}
+.slogan{font-size:17px;margin:12px 0 0;color:#3a2f00;max-width:600px;line-height:1.4}.slogan b{color:#000}
 .loc{margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .loc form{display:flex;flex:1;min-width:260px;background:#111;border-radius:14px;overflow:hidden}
-.loc input{flex:1;min-width:0;border:0;background:#111;color:#fff;padding:13px 14px;font-size:16px;font-family:inherit;outline:none}
+.loc input{flex:1;min-width:0;border:0;background:#111;color:#fff;padding:13px 14px;font-size:16px;outline:none}
 .loc input::placeholder{color:#bdbdbd}
-.loc button{border:0;background:#111;color:var(--yel);font-weight:800;font-family:inherit;font-size:15px;padding:0 16px;cursor:pointer;min-height:48px}
+.loc button{border:0;background:#111;color:var(--yel);font-weight:800;font-size:15px;padding:0 16px;cursor:pointer;min-height:48px}
 .here{display:flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;min-height:48px}
-.here button{border:0;background:var(--yel);color:#111;font-weight:800;border-radius:10px;padding:6px 10px;cursor:pointer;font-family:inherit}
-.sec{font-family:'Baloo 2',sans-serif;font-size:22px;margin:6px 0 2px;grid-column:1/-1}
-.sec small{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
-.near{position:absolute;left:10px;top:10px;font-size:12px;font-weight:800;border-radius:20px;padding:5px 10px;background:#111;color:var(--yel)}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.here button{border:0;background:var(--yel);color:#111;font-weight:800;border-radius:10px;padding:6px 10px;cursor:pointer}
+.search{margin-top:12px;display:flex;background:#fff;border-radius:14px;border:2px solid #111;box-shadow:0 6px 0 #111;overflow:hidden}
+.search input{flex:1;border:0;padding:14px 16px;font-size:16px;outline:none;min-width:0}
+.search select{border:0;border-left:1px solid var(--line);padding:0 12px;font-size:14px;background:#fff;max-width:42%}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:#111;border-radius:30px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
 .chip.on{background:#111;color:var(--yel);border-color:#111}
 .count{font-size:14px;color:var(--muted);margin:8px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:24px}
-.card{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;border:1px solid var(--line);box-shadow:0 4px 16px #00000010;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px #00000022}
-.card.closed{opacity:.72}
+.sec{font-family:'Baloo 2',sans-serif;font-size:22px;margin:6px 0 2px;grid-column:1/-1}.sec small{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;border:1px solid var(--line);box-shadow:0 4px 16px #00000010;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px #00000022}.card.closed{opacity:.72}
 .cover{position:relative;height:140px;background:linear-gradient(135deg,#ffe082,#ffb300)}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
-.cover .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-size:56px;color:#1118;font-weight:800}
+.ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-size:56px;color:#1118;font-weight:800}
 .logo{position:absolute;left:14px;bottom:-24px;width:56px;height:56px;border-radius:14px;background:#111;border:3px solid #fff;box-shadow:0 4px 12px #0002;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--yel)}
 .logo img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;right:10px;top:10px;font-size:12px;font-weight:700;border-radius:20px;padding:5px 10px;background:#fff;color:var(--ok)}
-.tag.off{color:var(--off)}
+.tag{position:absolute;right:10px;top:10px;font-size:12px;font-weight:700;border-radius:20px;padding:5px 10px;background:#fff;color:var(--ok)}.tag.off{color:var(--off)}
+.near{position:absolute;left:10px;top:10px;font-size:12px;font-weight:800;border-radius:20px;padding:5px 10px;background:#111;color:var(--yel)}
 .body{padding:32px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .body h2{margin:0;font-size:19px;line-height:1.2}
+.cat{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .st{font-size:13px;font-weight:700}.st.open{color:var(--ok)}.st.closed{color:var(--off)}
 .meta{font-size:13px;color:var(--muted);line-height:1.45}
-.top{font-size:13px;color:var(--brand2);background:#fff6d6;border-radius:10px;padding:7px 10px;margin-top:4px;line-height:1.4}
-.go{margin-top:auto;padding-top:8px;font-weight:800;color:#111;text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:3px;text-underline-offset:4px;font-size:14px}
-.grid>.empty{grid-column:1/-1}
-.empty{background:#fffbea;border:1px dashed #e6c35c;border-radius:18px;padding:34px 20px;text-align:center;color:var(--muted);line-height:1.5}
-.empty b{color:var(--ink)}
+.hl{font-size:13px;color:#3d2e00;background:var(--soft);border-radius:10px;padding:7px 10px;margin-top:4px;line-height:1.4}
+.go{margin-top:auto;padding-top:8px;font-weight:800;text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:3px;text-underline-offset:4px}
+.empty{grid-column:1/-1;background:#fffbea;border:1px dashed #e6c35c;border-radius:18px;padding:30px 20px;text-align:center;color:var(--muted);line-height:1.5}.empty b{color:#111}
 .cta{background:#111;color:#fff;border-radius:22px;padding:26px 22px;margin:8px 0 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.cta h3{color:var(--yel);font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.1;margin:0 0 6px}
-.cta p{margin:0;color:#d6d3d1;font-size:15px;line-height:1.45;max-width:560px}
-.wa{display:inline-flex;align-items:center;gap:8px;background:#25a35a;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:13px 18px;min-height:48px}
-footer{font-size:12px;color:var(--muted);text-align:center;padding:0 0 30px}
-.skel{height:300px;border-radius:18px;background:linear-gradient(90deg,#f2f2f2,#fafafa,#f2f2f2);background-size:200% 100%;animation:sk 1.2s infinite}
-@keyframes sk{to{background-position:-200% 0}}
-@media (max-width:480px){.search select{max-width:38%;font-size:13px}.brand h1{font-size:30px}.slogan{font-size:15px}.grid{grid-template-columns:1fr}}
+.cta h3{color:var(--yel);font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.1;margin:0 0 6px}.cta p{margin:0;color:#d6d3d1;font-size:15px;line-height:1.45;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 18px;min-height:48px;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.yel{background:var(--yel);color:#111}.btn.dark{background:#111;color:var(--yel)}.btn.wa{background:#25a35a;color:#fff}.btn.ghost{background:#fff;color:#111;border:2px solid #111}.btn.sm{min-height:38px;padding:8px 12px;font-size:13px;border-radius:10px}.btn.red{background:#fee2e2;color:var(--off)}
+.btn:disabled{opacity:.5;cursor:default}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:0 0 30px}footer a{color:var(--muted)}
+.skel{height:300px;border-radius:18px;background:linear-gradient(90deg,#f2f2f2,#fafafa,#f2f2f2);background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+/* página da loja */
+.sp-cover{height:220px;background:linear-gradient(135deg,#ffe082,#ffb300);border-radius:0 0 24px 24px;overflow:hidden;position:relative}.sp-cover img{width:100%;height:100%;object-fit:cover}
+.sp-head{display:flex;gap:14px;align-items:flex-start;margin-top:0;position:relative}.sp-head>div:last-child{padding-top:10px}
+.sp-logo{margin-top:-44px;width:88px;height:88px;border-radius:20px;background:#111;border:4px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:var(--yel);flex:none;box-shadow:0 6px 16px #0002}.sp-logo img{width:100%;height:100%;object-fit:cover}
+.sp-head h1{margin:0 0 4px;font-size:26px;line-height:1.15}
+.sp-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.info>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--muted)}.info b{display:block;color:#111;font-size:15px;margin-top:2px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0 26px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.back{display:inline-block;margin:14px 0 0;font-weight:700;text-decoration:none}
+/* formulários */
+.panel{max-width:760px;margin:22px auto 30px}
+.box{border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 4px 14px #0000000a}
+.box h2{margin:0 0 12px;font-size:20px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#333}
+label.f span{font-weight:500;color:var(--muted)}
+.in{border:1px solid #d6d6d6;border-radius:12px;padding:12px;font-size:16px;background:#fff;width:100%}
+textarea.in{min-height:80px;resize:vertical}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}.chk input{width:20px;height:20px}
+.days{display:flex;flex-wrap:wrap;gap:6px}.days label{display:flex;align-items:center;gap:4px;border:1px solid #d6d6d6;border-radius:20px;padding:6px 10px;font-size:13px}
+.pics{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pic{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;background:#f2f2f2}.pic img{width:100%;height:100%;object-fit:cover}
+.pic button{position:absolute;right:4px;top:4px;border:0;border-radius:8px;background:#000a;color:#fff;font-weight:800;cursor:pointer;width:26px;height:26px}
+.status{border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:16px}.status.p{background:#fff7d6;color:#7a5600}.status.a{background:#dcfce7;color:#14532d}.status.b{background:#fee2e2;color:#7f1d1d}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;border-radius:12px;padding:12px 16px;font-weight:600;z-index:50;max-width:90vw;box-shadow:0 10px 30px #0005}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.adm{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:20px;padding:3px 9px}.badge.p{background:#fff7d6;color:#7a5600}.badge.a{background:#dcfce7;color:#14532d}.badge.b{background:#fee2e2;color:#7f1d1d}
+@media (max-width:560px){.brand b{font-size:28px}.slogan{font-size:15px}.grid{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.search select{max-width:38%;font-size:13px}.hlink{padding:9px 10px;font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <div class="brand"><div class="mark"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-10 0-18 7.8-18 17.5C14 37 32 56 32 56s18-19 18-32.5C50 13.8 42 6 32 6z" fill="#ffc107"/><path d="M23 27l9-8 9 8v9H23z" fill="#111"/></svg></div><h1>Aqui Pertinho</h1></div>
- <p class="slogan">O lanche do seu bairro <b>que você talvez não conhece.</b> Peça direto da loja, sem intermediário.</p>
- <div class="loc" id="loc"></div>
- <div class="search"><input id="q" type="search" placeholder="Buscar lanche, açaí, loja…" aria-label="Buscar" autocomplete="off"><select id="bairro" aria-label="Bairro"><option value="">Todos os bairros</option></select></div>
-</div></header>
-<main class="wrap">
- <div class="filters" id="filters"></div>
- <div class="count" id="count"></div>
- <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
- <section class="cta">
-  <div><h3>Tem lanchonete no bairro?</h3><p>Coloque sua loja no Aqui Pertinho. Cardápio com fotos, pedido direto no seu celular e <b style="color:#fff">nenhuma comissão por pedido</b>.</p></div>
-  <a class="wa" target="_blank" rel="noopener" href="https://wa.me/5521966006312?text=Ol%C3%A1!%20Quero%20colocar%20minha%20loja%20no%20Aqui%20Pertinho."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Quero anunciar</a>
- </section>
-</main>
-<footer>Aqui Pertinho · os pedidos são feitos direto com cada loja · feito com Mesa Certa</footer>
+<div id="app"></div>
 <script>
-const API='https://ejyjvqmsugefwqzizjyt.supabase.co',KEY='sb_publishable_x--GkIV6Tkhn1FHFn4dYPw_CS8B47ws',APP='https://starkers0707-ctrl.github.io/mesa-certa/';
+const API='https://ejyjvqmsugefwqzizjyt.supabase.co',KEY='sb_publishable_x--GkIV6Tkhn1FHFn4dYPw_CS8B47ws',SUPORTE='5521966006312';
+const CATS=['Lanches','Hambúrguer','Pizza','Açaí','Espetinho','Pastel','Marmita','Salgados','Doces e bolos','Bebidas','Outros'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const DAYS_L=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const norm=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const digits=v=>String(v||'').replace(/\D/g,'');
+const DAYS_S=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DAYS_L=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const hmMin=v=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(v||'').trim());return m&&+m[1]<24&&+m[2]<60?(+m[1])*60+(+m[2]):null};
 function openStatus(I){const o=hmMin(I.openAt),c=hmMin(I.closeAt);if(o==null||c==null||o===c)return null;
  const cd=(I.closedDays||[]).map(Number),now=new Date(),t=now.getHours()*60+now.getMinutes(),d=now.getDay(),works=x=>!cd.includes(x),over=c<o;
@@ -102,71 +114,212 @@ function openStatus(I){const o=hmMin(I.openAt),c=hmMin(I.closeAt);if(o==null||c=
  if(isOpen)return{open:true,txt:`Aberto até ${I.closeAt}`};
  for(let i=0;i<8;i++){const dd=(d+i)%7;if(!works(dd)||(i===0&&t>=o))continue;return{open:false,txt:`Fechado · abre ${i===0?'hoje':i===1?'amanhã':DAYS_L[dd]} às ${I.openAt}`}}
  return{open:false,txt:'Fechado'}}
-const bairroOf=a=>String(a||'').split(/[,\-–]/)[0].trim();
-const norm=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-let ALL=[],F={open:false,del:false,pick:false,cat:''};
-let LOC=(()=>{try{return JSON.parse(localStorage.getItem('ap_loc')||'null')}catch{return null}})();
-const dOf=x=>x.district||bairroOf(x.address);
+const wa=(phone,text)=>`https://wa.me/55${digits(phone).replace(/^55(?=\d{10,11}$)/,'')}?text=${encodeURIComponent(text)}`;
+let toastT;function toast(t){clearTimeout(toastT);let m=$('.msg');if(!m){m=document.createElement('div');m.className='msg';document.body.appendChild(m)}m.textContent=t;toastT=setTimeout(()=>m.remove(),3500)}
+
+/* ---------- sessão (login da loja) ---------- */
+let S=(()=>{try{return JSON.parse(localStorage.getItem('ap_session')||'null')}catch{return null}})();
+const saveS=s=>{S=s;try{s?localStorage.setItem('ap_session',JSON.stringify(s)):localStorage.removeItem('ap_session')}catch{}};
+async function authReq(path,body){const r=await fetch(API+'/auth/v1/'+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Erro');return j}
+function keepS(j){saveS({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000,user:{id:j.user?.id,email:j.user?.email}})}
+async function token(){if(!S)return null;if(S.expires_at-60000<Date.now()){try{keepS(await authReq('token?grant_type=refresh_token',{refresh_token:S.refresh_token}))}catch{saveS(null);return null}}return S.access_token}
+async function rpc(fn,body,auth){const h={apikey:KEY,'Content-Type':'application/json'};const t=auth?await token():null;h.Authorization='Bearer '+(t||KEY);
+ const r=await fetch(`${API}/rest/v1/rpc/${fn}`,{method:'POST',headers:h,body:JSON.stringify(body||{})});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'Erro no servidor');return j}
+const ptErr=m=>/Invalid login/i.test(m)?'E-mail ou senha incorretos':/already registered|already been registered/i.test(m)?'Esse e-mail já tem cadastro. Use Entrar.':/Password should be/i.test(m)?'A senha precisa ter pelo menos 6 caracteres':/rate limit/i.test(m)?'Muitas tentativas. Espere um pouco.':m;
+
+/* ---------- vitrine ---------- */
+let ALL=null,F={open:false,del:false,pick:false,cat:''},LOC=(()=>{try{return JSON.parse(localStorage.getItem('ap_loc')||'null')}catch{return null}})(),Q='',B='';
 function tier(x){if(!LOC)return 1;const d=norm(LOC.district),c=norm(LOC.city);
- if(d&&(norm(dOf(x))===d||(x.areas||[]).some(a=>norm(a)===d)))return 0;
- if(c&&(norm(x.city)===c||(!x.city&&norm(x.address).includes(c))))return 1;return 2}
-function locHtml(){return LOC?`<div class="here">📍 ${esc([LOC.district,LOC.city].filter(Boolean).join(' · '))}<button onclick="setLoc(null)">trocar</button></div>`
- :`<form onsubmit="event.preventDefault();findLoc(this.w.value)"><input name="w" placeholder="Seu CEP ou cidade" autocomplete="postal-code" aria-label="CEP ou cidade" list="cities"><button>Ver lojas perto</button></form><datalist id="cities">${[...new Set(ALL.map(x=>x.city).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`}
-function setLoc(l){LOC=l;try{l?localStorage.setItem('ap_loc',JSON.stringify(l)):localStorage.removeItem('ap_loc')}catch{}$('#bairro').value='';fillBairros();draw()}
-async function findLoc(v){v=String(v||'').trim();if(!v)return;const c=v.replace(/\D/g,'');
- if(c.length===8){try{const r=await fetch(`https://viacep.com.br/ws/${c}/json/`).then(x=>x.json());if(r.erro)return alert('CEP não encontrado');return setLoc({cep:c,city:r.localidade,uf:r.uf,district:r.bairro})}catch{return alert('Não foi possível consultar o CEP agora. Digite o nome da cidade.')}}
- const n=norm(v),st=ALL.find(x=>norm(dOf(x))===n||(x.areas||[]).some(a=>norm(a)===n));
+ if(d&&(norm(x.district)===d||(x.areas||[]).some(a=>norm(a)===d)))return 0;
+ if(c&&norm(x.city)===c)return 1;return 2}
+async function loadAll(){try{ALL=await rpc('ap_list');ALL.forEach(x=>x.st=openStatus(x))}catch{ALL=[];toast('Não foi possível carregar as lojas agora')}route()}
+function setLoc(l){LOC=l;try{l?localStorage.setItem('ap_loc',JSON.stringify(l)):localStorage.removeItem('ap_loc')}catch{}B='';route()}
+async function findLoc(v){v=String(v||'').trim();if(!v)return;const c=digits(v);
+ if(c.length===8){try{const r=await fetch(`https://viacep.com.br/ws/${c}/json/`).then(x=>x.json());if(r.erro)return toast('CEP não encontrado');return setLoc({cep:c,city:r.localidade,uf:r.uf,district:r.bairro})}catch{return toast('Não foi possível consultar o CEP. Digite a cidade.')}}
+ const n=norm(v),st=(ALL||[]).find(x=>norm(x.district)===n||(x.areas||[]).some(a=>norm(a)===n));
  if(st)return setLoc({district:v,city:st.city||''});setLoc({city:v})}
-function fillBairros(){const pool=LOC&&LOC.city?ALL.filter(x=>tier(x)<2):ALL;const bs=[...new Set(pool.map(dOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
- $('#bairro').innerHTML='<option value="">Todos os bairros</option>'+bs.map(b=>`<option>${esc(b)}</option>`).join('')}
-async function load(){
- try{const r=await fetch(API+'/rest/v1/rpc/vitrine_list',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'});
-  if(!r.ok)throw new Error();ALL=await r.json();ALL.forEach(x=>{x.st=openStatus(x)})}
- catch{$('#grid').innerHTML='<div class="empty">Não foi possível carregar as lojas agora. Tente de novo em instantes.</div>';return}
- fillBairros();
- draw();
-}
-function filtersHtml(){
- const freq={};ALL.forEach(x=>(x.categories||[]).forEach(c=>{if(c&&!/bebida|drink/i.test(c))freq[c]=(freq[c]||0)+1}));
- const cats=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,10).map(e=>e[0]);
- const chip=(k,label,on)=>`<button class="chip ${on?'on':''}" data-k="${esc(k)}">${label}</button>`;
- return chip('open','🟢 Aberto agora',F.open)+chip('del','🛵 Entrega',F.del)+chip('pick','🏃 Retirada',F.pick)+cats.map(c=>chip('cat:'+c,esc(c),F.cat===c)).join('');
-}
-function card(x){
- const url=APP+'?pedido='+encodeURIComponent(x.token),st=x.st,img=x.cover||x.banner;
- const modes=[x.delivery?`🛵 Entrega${x.eta?' '+esc(x.eta):''} · ${Number(x.fee)>0?money(x.fee):'grátis'}`:'',x.pickup?'🏃 Retirada':''].filter(Boolean).join(' · ');
- return `<a class="card ${st&&!st.open?'closed':''}" href="${url}">
+function headerHtml(home){return `<header><div class="wrap">
+ <div class="top-row"><a class="brand" href="#"><div class="mark"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-10 0-18 7.8-18 17.5C14 37 32 56 32 56s18-19 18-32.5C50 13.8 42 6 32 6z" fill="#ffc107"/><path d="M23 27l9-8 9 8v9H23z" fill="#111"/></svg></div><b>Aqui Pertinho</b></a>
+ <a class="hlink" href="#anunciar">${S?'Minha loja':'Anunciar loja'}</a></div>
+ ${home?`<p class="slogan">O lanche do seu bairro <b>que você talvez não conhece.</b> Peça direto pelo WhatsApp da loja.</p>
+ <div class="loc">${LOC?`<div class="here">📍 ${esc([LOC.district,LOC.city].filter(Boolean).join(' · '))}<button onclick="setLoc(null)">trocar</button></div>`
+  :`<form onsubmit="event.preventDefault();findLoc(this.w.value)"><input name="w" placeholder="Seu CEP ou cidade" aria-label="CEP ou cidade" list="cities" autocomplete="off"><button>Ver lojas perto</button></form><datalist id="cities">${[...new Set((ALL||[]).map(x=>x.city).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`}</div>
+ <div class="search"><input id="q" type="search" placeholder="Buscar lanche, açaí, loja…" aria-label="Buscar" value="${esc(Q)}" oninput="Q=this.value;drawGrid()" autocomplete="off"><select id="bairro" aria-label="Bairro" onchange="B=this.value;drawGrid()">${bairroOpts()}</select></div>`:''}
+</div></header>`}
+function bairroOpts(){const pool=(ALL||[]).filter(x=>!LOC||!LOC.city||tier(x)<2);const bs=[...new Set(pool.map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ return '<option value="">Todos os bairros</option>'+bs.map(b=>`<option ${b===B?'selected':''}>${esc(b)}</option>`).join('')}
+function card(x){const st=x.st,img=x.cover||(x.photos||[])[0];
+ const modes=[x.delivery?`🛵 Entrega${x.eta?' '+esc(x.eta):''}${x.delivery?' · '+(Number(x.fee)>0?money(x.fee):'taxa a combinar'):''}`:'',x.pickup?'🏃 Retirada':''].filter(Boolean).join(' · ');
+ return `<a class="card ${st&&!st.open?'closed':''}" href="#loja/${x.id}">
   <div class="cover">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ini">${esc((x.name||'?')[0])}</div>`}
-   ${LOC&&tier(x)===0?`<span class="near">${LOC.district&&norm(dOf(x))===norm(LOC.district)?'No seu bairro':'Entrega no seu bairro'}</span>`:''}
+   ${LOC&&tier(x)===0?`<span class="near">${norm(x.district)===norm(LOC.district)?'No seu bairro':'Entrega no seu bairro'}</span>`:''}
    ${st?`<span class="tag ${st.open?'':'off'}">${st.open?'Aberto':'Fechado'}</span>`:''}
    <div class="logo">${x.logo?`<img src="${esc(x.logo)}" alt="">`:esc((x.name||'?')[0])}</div></div>
-  <div class="body"><h2>${esc(x.name)}</h2>
+  <div class="body">${x.category?`<div class="cat">${esc(x.category)}</div>`:''}<h2>${esc(x.name)}</h2>
    ${st?`<div class="st ${st.open?'open':'closed'}">● ${esc(st.txt)}</div>`:''}
-   <div class="meta">${modes}${Number(x.minOrder)>0&&x.delivery?` · mínimo ${money(x.minOrder)}`:''}</div>
-   ${[x.address,x.district,x.city].some(Boolean)?`<div class="meta">📍 ${esc([x.address,x.district].filter(Boolean).join(' · '))}${x.city?' · '+esc(x.city):''}</div>`:''}
-   ${(x.top||[]).length?`<div class="top">🔥 Mais pedidos: ${esc(x.top.join(', '))}</div>`:''}
-   <div class="go">Ver cardápio e pedir →</div></div></a>`;
-}
-function draw(){
- $('#filters').innerHTML=filtersHtml();
- const q=norm($('#q').value.trim()),b=$('#bairro').value;
- const list=ALL.filter(x=>(!F.open||(x.st&&x.st.open))&&(!F.del||x.delivery)&&(!F.pick||x.pickup)&&(!F.cat||(x.categories||[]).includes(F.cat))&&(!b||dOf(x)===b)
-   &&(!q||norm([x.name,x.address,(x.categories||[]).join(' '),(x.top||[]).join(' ')].join(' ')).includes(q)))
+   ${modes?`<div class="meta">${modes}</div>`:''}
+   ${x.district||x.city?`<div class="meta">📍 ${esc([x.district,x.city].filter(Boolean).join(' · '))}</div>`:''}
+   ${x.highlights?`<div class="hl">⭐ ${esc(x.highlights)}</div>`:''}
+   <div class="go">Ver loja e pedir →</div></div></a>`}
+function filtersHtml(){const cats=CATS.filter(c=>(ALL||[]).some(x=>x.category===c));
+ const chip=(k,l,on)=>`<button class="chip ${on?'on':''}" onclick="flt('${k}')">${l}</button>`;
+ return chip('open','🟢 Aberto agora',F.open)+chip('del','🛵 Entrega',F.del)+chip('pick','🏃 Retirada',F.pick)+cats.map(c=>chip('c:'+c,esc(c),F.cat===c)).join('')}
+function flt(k){if(k==='open')F.open=!F.open;else if(k==='del')F.del=!F.del;else if(k==='pick')F.pick=!F.pick;else{const c=k.slice(2);F.cat=F.cat===c?'':c}$('#filters').innerHTML=filtersHtml();drawGrid()}
+function drawGrid(){const g=$('#grid');if(!g)return;if(!ALL){g.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
+ const q=norm(Q);
+ const list=ALL.filter(x=>(!F.open||(x.st&&x.st.open))&&(!F.del||x.delivery)&&(!F.pick||x.pickup)&&(!F.cat||x.category===F.cat)&&(!B||x.district===B)
+  &&(!q||norm([x.name,x.category,x.district,x.city,x.highlights,x.description].join(' ')).includes(q)))
   .sort((a,c)=>(tier(a)-tier(c))||((c.st?.open?1:0)-(a.st?.open?1:0))||a.name.localeCompare(c.name,'pt-BR'));
- $('#count').textContent=ALL.length?`${list.length} loja(s)${F.open?' abertas agora':''}`:'';
- $('#loc').innerHTML=locHtml();
- const T=[['No seu bairro','entregam ou ficam no seu bairro'],['Na sua cidade',''],[LOC?'Mais longe':'','']];
- const grouped=LOC?[0,1,2].map(t=>{const l=list.filter(x=>tier(x)===t);return l.length?`<h2 class="sec">${T[t][0]}${T[t][1]?`<small>${T[t][1]}</small>`:''}</h2>`+l.map(card).join(''):''}).join(''):list.map(card).join('');
- if(LOC&&list.length&&!list.some(x=>tier(x)<2)){}
- $('#grid').innerHTML=list.length?(LOC&&!list.some(x=>tier(x)<2)?`<div class="empty"><b>Ainda não temos lojas em ${esc(LOC.district||LOC.city)}.</b><br>Veja abaixo as mais próximas que já estão no Aqui Pertinho.</div>`:'')+grouped:ALL.length?'<div class="empty">Nenhuma loja com esses filtros. Tente tirar algum filtro.</div>'
-  :'<div class="empty"><b>Estamos chegando no seu bairro!</b><br>As primeiras lojas aparecem aqui em breve. Tem uma lanchonete? Anuncie com a gente aqui embaixo.</div>';
-}
-$('#filters').addEventListener('click',e=>{const k=e.target.closest('.chip')?.dataset.k;if(!k)return;
- if(k==='open')F.open=!F.open;else if(k==='del')F.del=!F.del;else if(k==='pick')F.pick=!F.pick;else{const c=k.slice(4);F.cat=F.cat===c?'':c}draw()});
-$('#q').addEventListener('input',draw);$('#bairro').addEventListener('change',draw);
-setInterval(()=>{ALL.forEach(x=>{x.st=openStatus(x)});if(ALL.length)draw()},60000);
-$('#loc').innerHTML=locHtml();
-load();
+ $('#count').textContent=ALL.length?`${list.length} loja(s)`:'';
+ const T=[['No seu bairro','ficam ou entregam no seu bairro'],['Na sua cidade',''],['Mais longe','']];
+ const body=LOC?[0,1,2].map(t=>{const l=list.filter(x=>tier(x)===t);return l.length?`<h2 class="sec">${T[t][0]}${T[t][1]?`<small>${T[t][1]}</small>`:''}</h2>`+l.map(card).join(''):''}).join(''):list.map(card).join('');
+ g.innerHTML=!ALL.length?'<div class="empty"><b>Estamos chegando no seu bairro!</b><br>As primeiras lojas aparecem aqui em breve. Tem lanchonete? Cadastre sua loja.</div>'
+  :!list.length?'<div class="empty">Nenhuma loja com esses filtros. Tente tirar algum filtro.</div>'
+  :(LOC&&!list.some(x=>tier(x)<2)?`<div class="empty"><b>Ainda não temos lojas em ${esc(LOC.district||LOC.city)}.</b><br>Veja as que já estão no Aqui Pertinho.</div>`:'')+body}
+function pageHome(){return headerHtml(true)+`<main class="wrap"><div class="filters" id="filters">${ALL?filtersHtml():''}</div><div class="count" id="count"></div><div class="grid" id="grid"></div>
+ <section class="cta"><div><h3>Tem lanchonete no bairro?</h3><p>Coloque sua loja no Aqui Pertinho. Os clientes do bairro te encontram e pedem direto no seu WhatsApp, <b style="color:#fff">sem comissão por pedido</b>.</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn yel" href="#anunciar">Cadastrar minha loja</a><a class="btn wa" target="_blank" rel="noopener" href="${wa(SUPORTE,'Olá! Quero saber como colocar minha loja no Aqui Pertinho.')}">Tirar dúvidas</a></div></section></main>`+footerHtml()}
+const footerHtml=()=>`<footer>Aqui Pertinho · os pedidos são combinados direto com cada loja${isAdm?' · <a href="#admin">painel</a>':''}</footer>`;
+
+/* ---------- página da loja ---------- */
+function pageStore(id){const x=(ALL||[]).find(s=>s.id===id);if(!ALL)return headerHtml(false)+'<main class="wrap"><div class="skel" style="margin-top:20px"></div></main>';
+ if(!x)return headerHtml(false)+`<main class="wrap"><a class="back" href="#">← Voltar</a><div class="empty" style="margin-top:16px">Loja não encontrada ou fora do ar.</div></main>`+footerHtml();
+ const st=x.st,ig=String(x.instagram||'').replace(/^@/,'').replace(/[^\w.]/g,''),addr=[x.address,x.district,x.city].filter(Boolean).join(', ');
+ document.title=`${x.name} — Aqui Pertinho`;
+ return headerHtml(false)+`<main class="wrap">
+ <a class="back" href="#">← Todas as lojas</a>
+ <div class="sp-cover" style="margin-top:10px;border-radius:24px">${x.cover||(x.photos||[])[0]?`<img src="${esc(x.cover||x.photos[0])}" alt="">`:''}</div>
+ <div class="sp-head" style="padding:0 14px"><div class="sp-logo">${x.logo?`<img src="${esc(x.logo)}" alt="">`:esc((x.name||'?')[0])}</div>
+  <div>${x.category?`<div class="cat">${esc(x.category)}</div>`:''}<h1>${esc(x.name)}</h1>${st?`<div class="st ${st.open?'open':'closed'}">● ${esc(st.txt)}</div>`:''}</div></div>
+ ${x.description?`<p style="font-size:16px;line-height:1.5;margin:16px 0 0">${esc(x.description)}</p>`:''}
+ <div class="sp-actions"><a class="btn wa" target="_blank" rel="noopener" href="${wa(x.whatsapp,`Olá! Vi a ${x.name} no Aqui Pertinho e quero fazer um pedido.`)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Pedir pelo WhatsApp</a>
+  ${ig?`<a class="btn ghost" target="_blank" rel="noopener" href="https://instagram.com/${ig}">Instagram</a>`:''}
+  ${addr?`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}">Ver no mapa</a>`:''}
+  <button class="btn ghost" onclick="shareStore('${x.id}')">Compartilhar</button></div>
+ <div class="info">${x.delivery?`<div>Entrega<b>${x.eta?esc(x.eta):'Sim'}</b></div><div>Taxa de entrega<b>${Number(x.fee)>0?money(x.fee):'A combinar'}</b></div>`:''}${x.delivery&&Number(x.minOrder)>0?`<div>Pedido mínimo<b>${money(x.minOrder)}</b></div>`:''}
+  ${x.pickup?`<div>Retirada<b>Sim</b></div>`:''}${x.openAt&&x.closeAt?`<div>Horário<b>${esc(x.openAt)} às ${esc(x.closeAt)}</b>${(x.closedDays||[]).length?`fecha ${esc(x.closedDays.map(d=>DAYS_S[d]).join(', '))}`:''}</div>`:''}
+  ${addr?`<div>Endereço<b style="font-size:14px">${esc(addr)}</b></div>`:''}${(x.areas||[]).length?`<div>Entrega em<b style="font-size:14px">${esc(x.areas.join(', '))}</b></div>`:''}</div>
+ ${x.highlights?`<div class="hl" style="font-size:15px;padding:12px 14px">⭐ Carro-chefe: ${esc(x.highlights)}</div>`:''}
+ ${(x.photos||[]).length?`<h2 class="sec" style="margin-top:20px">Fotos</h2><div class="gallery">${x.photos.map(p=>`<img src="${esc(p)}" alt="" loading="lazy">`).join('')}</div>`:'<div style="height:24px"></div>'}
+ </main>`+footerHtml()}
+function shareStore(id){const x=ALL.find(s=>s.id===id),url=location.href.split('#')[0]+'#loja/'+id,t=`${x.name} no Aqui Pertinho`;
+ if(navigator.share)navigator.share({title:t,url}).catch(()=>{});else{navigator.clipboard?.writeText(url);toast('Link copiado')}}
+
+/* ---------- área da loja ---------- */
+let MY=null,isAdm=false,draft=null,authMode='signup';
+async function loadMine(){if(!S)return;try{const t=await token();if(!t)return;
+ const r=await fetch(`${API}/rest/v1/ap_stores?select=id,status,paid_until,data&owner=eq.${S.user.id}`,{headers:{apikey:KEY,Authorization:'Bearer '+t}});MY=(await r.json())[0]||null;
+ try{isAdm=!!(await rpc('is_super_admin',{},true))}catch{isAdm=false}}catch{}}
+function pageAuth(){return headerHtml(false)+`<main class="wrap"><div class="panel"><div class="box">
+ <h2>${authMode==='signup'?'Cadastre sua loja':'Entrar na minha loja'}</h2>
+ <p class="meta" style="margin-top:-4px">${authMode==='signup'?'Crie seu acesso. Depois você preenche os dados da loja e a gente libera no Aqui Pertinho.':'Use o e-mail e a senha do cadastro.'}</p>
+ <form onsubmit="event.preventDefault();doAuth(this)" class="fg" style="margin-top:12px">
+  <label class="f full">E-mail<input class="in" name="email" type="email" required autocomplete="email"></label>
+  <label class="f full">Senha <span>(mínimo 6 caracteres)</span><input class="in" name="pass" type="password" required minlength="6" autocomplete="${authMode==='signup'?'new-password':'current-password'}"></label>
+  <div class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn dark">${authMode==='signup'?'Criar acesso':'Entrar'}</button>
+  <button type="button" class="btn sm ghost" onclick="authMode='${authMode==='signup'?'login':'signup'}';route()">${authMode==='signup'?'Já tenho cadastro':'Criar cadastro novo'}</button></div></form>
+ <p class="meta" style="margin-bottom:0">Esqueceu a senha? <a target="_blank" rel="noopener" href="${wa(SUPORTE,'Olá! Esqueci a senha da minha loja no Aqui Pertinho.')}">Fale com a gente no WhatsApp</a>.</p></div></div></main>`+footerHtml()}
+async function doAuth(f){const email=f.email.value.trim(),pass=f.pass.value;const b=f.querySelector('button');b.disabled=true;
+ try{if(authMode==='signup'){let j;try{j=await authReq('signup',{email,password:pass})}catch(e){if(/already/i.test(e.message)){j=await authReq('token?grant_type=password',{email,password:pass})}else throw e}
+   if(!j.access_token)j=await authReq('token?grant_type=password',{email,password:pass});keepS(j)}
+  else keepS(await authReq('token?grant_type=password',{email,password:pass}));
+  await loadMine();route()}catch(e){toast(ptErr(e.message));b.disabled=false}}
+function logout(){saveS(null);MY=null;isAdm=false;location.hash='';route()}
+const D0={name:'',category:'Lanches',description:'',whatsapp:'',instagram:'',cep:'',address:'',district:'',city:'',uf:'',areas:[],delivery:true,pickup:true,fee:0,eta:'',minOrder:0,openAt:'',closeAt:'',closedDays:[],highlights:'',logo:'',cover:'',photos:[]};
+function pageMine(){if(!draft)draft={...D0,...(MY?.data||{})};const d=draft,s=MY?.status;
+ const stHtml=!MY?`<div class="status p">Preencha os dados abaixo e toque em <b>Salvar e enviar</b>. A gente analisa e libera sua loja.</div>`
+  :s==='active'?`<div class="status a">✅ Sua loja está no ar.${MY.paid_until?` Mensalidade paga até ${new Date(MY.paid_until+'T12:00').toLocaleDateString('pt-BR')}.`:''} <a href="#loja/${MY.id}">Ver minha página</a></div>`
+  :s==='blocked'?`<div class="status b">Sua loja está fora do ar. <a target="_blank" rel="noopener" href="${wa(SUPORTE,'Olá! Minha loja no Aqui Pertinho está fora do ar.')}">Falar com o Aqui Pertinho</a></div>`
+  :`<div class="status p">⏳ Cadastro em análise. Assim que for liberado, sua loja aparece no Aqui Pertinho. <a target="_blank" rel="noopener" href="${wa(SUPORTE,`Olá! Cadastrei a loja ${d.name} no Aqui Pertinho.`)}">Avisar no WhatsApp</a></div>`;
+ const pic=(k,label)=>`<label class="f">${label}<div class="pics">${d[k]?`<div class="pic"><img src="${esc(d[k])}" alt=""><button type="button" onclick="draft.${k}='';route()" aria-label="Remover">×</button></div>`:''}<label class="btn sm ghost" style="cursor:pointer">📷 ${d[k]?'Trocar':'Enviar'}<input type="file" accept="image/*" hidden onchange="upPic('${k}',this.files[0])"></label></div></label>`;
+ return headerHtml(false)+`<main class="wrap"><div class="panel">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div class="meta">Logado como <b>${esc(S.user.email)}</b></div><div style="display:flex;gap:8px">${isAdm?'<a class="btn sm dark" href="#admin">Painel</a>':''}<button class="btn sm ghost" onclick="logout()">Sair</button></div></div>
+ ${stHtml}
+ <form id="sf" onsubmit="event.preventDefault();saveStore()">
+ <div class="box"><h2>Sua loja</h2><div class="fg">
+  <label class="f full">Nome da loja *<input class="in" name="name" maxlength="60" required value="${esc(d.name)}"></label>
+  <label class="f">Tipo *<select class="in" name="category">${CATS.map(c=>`<option ${d.category===c?'selected':''}>${c}</option>`).join('')}</select></label>
+  <label class="f">WhatsApp para pedidos *<input class="in" name="whatsapp" inputmode="tel" maxlength="20" required placeholder="(21) 99999-9999" value="${esc(d.whatsapp)}"></label>
+  <label class="f full">Sobre a loja <span>(aparece na sua página)</span><textarea class="in" name="description" maxlength="300" placeholder="Ex.: Hambúrguer artesanal feito na hora, desde 2015.">${esc(d.description)}</textarea></label>
+  <label class="f full">Carro-chefe <span>(os mais pedidos)</span><input class="in" name="highlights" maxlength="120" placeholder="Ex.: X-Tudo, Açaí 500ml, Pastel de carne" value="${esc(d.highlights)}"></label>
+  <label class="f">Instagram<input class="in" name="instagram" maxlength="40" placeholder="@sualoja" value="${esc(d.instagram)}"></label></div></div>
+ <div class="box"><h2>Fotos</h2><div class="fg">${pic('logo','Logo (quadrada)')}${pic('cover','Capa (deitada)')}
+  <label class="f full">Fotos dos produtos <span>(até 6)</span><div class="pics">${(d.photos||[]).map((p,i)=>`<div class="pic"><img src="${esc(p)}" alt=""><button type="button" onclick="draft.photos.splice(${i},1);route()" aria-label="Remover">×</button></div>`).join('')}
+  ${(d.photos||[]).length<6?`<label class="btn sm ghost" style="cursor:pointer">📷 Adicionar<input type="file" accept="image/*" multiple hidden onchange="upPhotos(this.files)"></label>`:''}</div></label></div></div>
+ <div class="box"><h2>Onde fica</h2><div class="fg">
+  <label class="f">CEP<div style="display:flex;gap:8px"><input class="in" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" value="${esc(d.cep)}"><button type="button" class="btn sm dark" onclick="cepFill()">Buscar</button></div></label>
+  <label class="f">Cidade *<input class="in" name="city" maxlength="60" required value="${esc(d.city)}"></label>
+  <label class="f">Bairro *<input class="in" name="district" maxlength="60" required value="${esc(d.district)}"></label>
+  <label class="f">Rua e número<input class="in" name="address" maxlength="120" value="${esc(d.address)}"></label></div></div>
+ <div class="box"><h2>Atendimento</h2><div class="fg">
+  <label class="chk"><input type="checkbox" name="delivery" ${d.delivery?'checked':''}> Faz entrega</label><label class="chk"><input type="checkbox" name="pickup" ${d.pickup?'checked':''}> Cliente pode retirar</label>
+  <label class="f full">Bairros onde entrega <span>(separe por vírgula)</span><input class="in" name="areas" maxlength="400" placeholder="Ex.: Vista Alegre, Colégio, Vicente de Carvalho" value="${esc((d.areas||[]).join(', '))}"></label>
+  <label class="f">Tempo de entrega<input class="in" name="eta" maxlength="20" placeholder="Ex.: 30–45 min" value="${esc(d.eta)}"></label>
+  <label class="f">Taxa de entrega (R$) <span>(0 = a combinar)</span><input class="in" name="fee" type="number" min="0" step="0.5" value="${d.fee||0}"></label>
+  <label class="f">Pedido mínimo (R$)<input class="in" name="minOrder" type="number" min="0" step="0.5" value="${d.minOrder||0}"></label>
+  <span></span>
+  <label class="f">Abre às<input class="in" name="openAt" type="time" value="${esc(d.openAt)}"></label>
+  <label class="f">Fecha às<input class="in" name="closeAt" type="time" value="${esc(d.closeAt)}"></label>
+  <div class="f full">Dias que <b>não</b> abre<div class="days">${DAYS_S.map((n,i)=>`<label><input type="checkbox" name="cd${i}" ${(d.closedDays||[]).includes(i)?'checked':''}> ${n}</label>`).join('')}</div></div></div></div>
+ <button class="btn dark" style="width:100%;font-size:17px">${MY?'Salvar alterações':'Salvar e enviar para análise'}</button></form></div></main>`+footerHtml()}
+function readForm(){const f=$('#sf');if(!f)return;const v=n=>(f[n]?.value||'').trim();
+ Object.assign(draft,{name:v('name').slice(0,60),category:v('category'),whatsapp:v('whatsapp').slice(0,20),description:v('description').slice(0,300),highlights:v('highlights').slice(0,120),instagram:v('instagram').slice(0,40),
+  cep:digits(v('cep')).slice(0,8),city:v('city').slice(0,60),district:v('district').slice(0,60),address:v('address').slice(0,120),delivery:f.delivery.checked,pickup:f.pickup.checked,
+  areas:v('areas').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean).slice(0,40).map(x=>x.slice(0,60)),eta:v('eta').slice(0,20),fee:Math.max(0,Number(v('fee'))||0),minOrder:Math.max(0,Number(v('minOrder'))||0),
+  openAt:v('openAt'),closeAt:v('closeAt'),closedDays:DAYS_S.map((_,i)=>f['cd'+i].checked?i:null).filter(x=>x!==null)})}
+async function cepFill(){readForm();const c=draft.cep;if(c.length!==8)return toast('Digite o CEP com 8 números');
+ try{const r=await fetch(`https://viacep.com.br/ws/${c}/json/`).then(x=>x.json());if(r.erro)return toast('CEP não encontrado');
+  Object.assign(draft,{city:r.localidade||draft.city,district:r.bairro||draft.district,uf:r.uf||'',address:draft.address||(r.logradouro?r.logradouro+', ':'')});route();toast('Endereço preenchido pelo CEP')}catch{toast('Não foi possível consultar o CEP')}}
+function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('Imagem inválida')),'image/jpeg',q);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error('Imagem inválida'));img.src=URL.createObjectURL(file)})}
+async function upload(file,kind,max){if(!/^image\//.test(file.type))throw new Error('Escolha uma imagem');const b=await shrink(file,max,.82),t=await token();if(!t)throw new Error('Entre de novo');
+ const path=`${S.user.id}/${kind}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.jpg`;
+ const r=await fetch(`${API}/storage/v1/object/ap-photos/${path}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'image/jpeg'},body:b});
+ if(!r.ok)throw new Error('Falha ao enviar a foto');return `${API}/storage/v1/object/public/ap-photos/${path}`}
+async function upPic(k,file){if(!file)return;readForm();toast('Enviando foto…');try{draft[k]=await upload(file,k,k==='logo'?400:1400);route();toast('Foto enviada. Toque em Salvar.')}catch(e){toast(e.message)}}
+async function upPhotos(files){readForm();const list=[...files].slice(0,6-(draft.photos||[]).length);if(!list.length)return;toast('Enviando fotos…');
+ try{for(const f of list)draft.photos=[...(draft.photos||[]),await upload(f,'foto',1200)];route();toast('Fotos enviadas. Toque em Salvar.')}catch(e){toast(e.message)}}
+async function saveStore(){readForm();const d=draft;
+ if(!d.name)return toast('Informe o nome da loja');if(digits(d.whatsapp).length<10)return toast('Informe o WhatsApp com DDD');if(!d.city||!d.district)return toast('Informe cidade e bairro');
+ if(!d.delivery&&!d.pickup)return toast('Marque entrega, retirada ou os dois');if((d.openAt&&!d.closeAt)||(!d.openAt&&d.closeAt))return toast('Preencha os dois horários, ou deixe os dois em branco');
+ try{const r=await rpc('ap_save_store',{p_data:d},true);MY={...(MY||{}),id:r.id,status:r.status,paid_until:r.paid_until,data:{...d}};route();scrollTo(0,0);
+  toast(r.status==='active'?'Loja atualizada no Aqui Pertinho':'Cadastro enviado para análise');ALL=null;loadAll()}catch(e){toast(ptErr(e.message))}}
+
+/* ---------- painel do Aqui Pertinho (dono do sistema) ---------- */
+let ADM=null,admTab='pending';
+async function loadAdm(){try{ADM=await rpc('ap_admin_list',{},true)}catch(e){ADM=[];toast(e.message)}route()}
+function pageAdmin(){if(!isAdm)return headerHtml(false)+'<main class="wrap"><div class="empty" style="margin-top:20px">Acesso restrito.</div></main>';
+ if(!ADM){loadAdm();return headerHtml(false)+'<main class="wrap"><div class="skel" style="margin-top:20px"></div></main>'}
+ const n=k=>ADM.filter(x=>x.status===k).length,list=ADM.filter(x=>admTab==='all'||x.status===admTab),today=new Date().toISOString().slice(0,10);
+ return headerHtml(false)+`<main class="wrap"><div class="panel" style="max-width:900px"><h1 style="margin:0 0 12px">Painel do Aqui Pertinho</h1>
+ <div class="tabs">${[['pending',`Aguardando (${n('pending')})`],['active',`No ar (${n('active')})`],['blocked',`Bloqueadas (${n('blocked')})`],['all','Todas']].map(([k,l])=>`<button class="chip ${admTab===k?'on':''}" onclick="admTab='${k}';route()">${l}</button>`).join('')}<button class="chip" onclick="ADM=null;route()">Atualizar</button></div>
+ ${list.length?list.map(x=>{const d=x.data||{},late=x.status==='active'&&x.paid_until&&x.paid_until<today;return `<div class="adm"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong style="font-size:17px">${esc(d.name||'(sem nome)')}</strong>
+  <span class="badge ${x.status==='active'?'a':x.status==='blocked'?'b':'p'}">${x.status==='active'?'No ar':x.status==='blocked'?'Bloqueada':'Aguardando'}</span></div>
+  <div class="meta">${esc(d.category||'')} · 📍 ${esc([d.district,d.city].filter(Boolean).join(' · '))} · 📞 ${esc(d.whatsapp||'')} · ✉️ ${esc(x.email||'')}</div>
+  <div class="meta">Cadastro ${new Date(x.created_at).toLocaleDateString('pt-BR')} · ${x.paid_until?`<b style="color:${late?'#b91c1c':'#15803d'}">Pago até ${new Date(x.paid_until+'T12:00').toLocaleDateString('pt-BR')}${late?' (vencido — fora da vitrine)':''}</b>`:'Sem data de pagamento'}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+   ${x.status!=='active'?`<button class="btn sm dark" onclick="admSet('${x.id}','active',null)">✔ Aprovar</button>`:''}
+   ${x.status!=='blocked'?`<button class="btn sm red" onclick="admSet('${x.id}','blocked',null)">Bloquear</button>`:''}
+   <button class="btn sm ghost" onclick="admSet('${x.id}',null,30)">+1 mês pago</button>
+   ${x.paid_until?`<button class="btn sm ghost" onclick="admSet('${x.id}',null,0)">Tirar data</button>`:''}
+   ${x.status==='active'?`<a class="btn sm ghost" href="#loja/${x.id}">Ver página</a>`:''}
+   ${d.whatsapp?`<a class="btn sm ghost" target="_blank" rel="noopener" href="${wa(d.whatsapp,`Olá! Aqui é do Aqui Pertinho, sobre a loja ${d.name}.`)}">WhatsApp</a>`:''}</div></div>`}).join(''):'<div class="empty">Nada por aqui.</div>'}
+ </div></main>`+footerHtml()}
+async function admSet(id,status,days){const x=ADM.find(a=>a.id===id);let pu=x.paid_until;
+ if(days===0)pu=null;else if(days){const base=pu&&pu>new Date().toISOString().slice(0,10)?new Date(pu+'T12:00'):new Date();base.setDate(base.getDate()+days);pu=base.toISOString().slice(0,10)}
+ try{await rpc('ap_admin_set',{p_id:id,p_status:status||x.status,p_paid_until:pu},true);x.status=status||x.status;x.paid_until=pu;route();ALL=null;loadAll();toast('Atualizado')}catch(e){toast(e.message)}}
+
+/* ---------- rotas ---------- */
+function route(){const h=location.hash.replace(/^#\/?/,'');let html;
+ if(h.startsWith('loja/'))html=pageStore(h.slice(5));
+ else if(h==='anunciar')html=S?pageMine():pageAuth();
+ else if(h==='admin')html=S?pageAdmin():pageAuth();
+ else{document.title='Aqui Pertinho — o lanche do seu bairro';html=pageHome()}
+ const focus=document.activeElement?.id==='q';$('#app').innerHTML=html;if(!h||h==='')drawGrid();
+ if(focus){const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}
+addEventListener('hashchange',()=>{if(location.hash!=='#anunciar')draft=null;route();scrollTo(0,0)});
+setInterval(()=>{if(ALL){ALL.forEach(x=>x.st=openStatus(x));if(!location.hash)drawGrid()}},60000);
+route();loadAll();loadMine().then(route);
 </script>
 </body>
 </html>
