@@ -27,6 +27,16 @@ header .wrap{position:relative}
 .search{margin-top:18px;display:flex;background:#fff;border-radius:14px;border:2px solid #111;box-shadow:0 6px 0 #111;overflow:hidden}
 .search input{flex:1;border:0;padding:15px 16px;font-size:16px;font-family:inherit;outline:none;min-width:0;color:var(--ink)}
 .search select{border:0;border-left:1px solid var(--line);padding:0 12px;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;max-width:42%}
+.loc{margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.loc form{display:flex;flex:1;min-width:260px;background:#111;border-radius:14px;overflow:hidden}
+.loc input{flex:1;min-width:0;border:0;background:#111;color:#fff;padding:13px 14px;font-size:16px;font-family:inherit;outline:none}
+.loc input::placeholder{color:#bdbdbd}
+.loc button{border:0;background:#111;color:var(--yel);font-weight:800;font-family:inherit;font-size:15px;padding:0 16px;cursor:pointer;min-height:48px}
+.here{display:flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;min-height:48px}
+.here button{border:0;background:var(--yel);color:#111;font-weight:800;border-radius:10px;padding:6px 10px;cursor:pointer;font-family:inherit}
+.sec{font-family:'Baloo 2',sans-serif;font-size:22px;margin:6px 0 2px;grid-column:1/-1}
+.sec small{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
+.near{position:absolute;left:10px;top:10px;font-size:12px;font-weight:800;border-radius:20px;padding:5px 10px;background:#111;color:var(--yel)}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
@@ -66,6 +76,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:0 0 30px}
 <header><div class="wrap">
  <div class="brand"><div class="mark"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-10 0-18 7.8-18 17.5C14 37 32 56 32 56s18-19 18-32.5C50 13.8 42 6 32 6z" fill="#ffc107"/><path d="M23 27l9-8 9 8v9H23z" fill="#111"/></svg></div><h1>Aqui Pertinho</h1></div>
  <p class="slogan">O lanche do seu bairro <b>que você talvez não conhece.</b> Peça direto da loja, sem intermediário.</p>
+ <div class="loc" id="loc"></div>
  <div class="search"><input id="q" type="search" placeholder="Buscar lanche, açaí, loja…" aria-label="Buscar" autocomplete="off"><select id="bairro" aria-label="Bairro"><option value="">Todos os bairros</option></select></div>
 </div></header>
 <main class="wrap">
@@ -94,12 +105,25 @@ function openStatus(I){const o=hmMin(I.openAt),c=hmMin(I.closeAt);if(o==null||c=
 const bairroOf=a=>String(a||'').split(/[,\-–]/)[0].trim();
 const norm=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 let ALL=[],F={open:false,del:false,pick:false,cat:''};
+let LOC=(()=>{try{return JSON.parse(localStorage.getItem('ap_loc')||'null')}catch{return null}})();
+const dOf=x=>x.district||bairroOf(x.address);
+function tier(x){if(!LOC)return 1;const d=norm(LOC.district),c=norm(LOC.city);
+ if(d&&(norm(dOf(x))===d||(x.areas||[]).some(a=>norm(a)===d)))return 0;
+ if(c&&(norm(x.city)===c||(!x.city&&norm(x.address).includes(c))))return 1;return 2}
+function locHtml(){return LOC?`<div class="here">📍 ${esc([LOC.district,LOC.city].filter(Boolean).join(' · '))}<button onclick="setLoc(null)">trocar</button></div>`
+ :`<form onsubmit="event.preventDefault();findLoc(this.w.value)"><input name="w" placeholder="Seu CEP ou cidade" autocomplete="postal-code" aria-label="CEP ou cidade" list="cities"><button>Ver lojas perto</button></form><datalist id="cities">${[...new Set(ALL.map(x=>x.city).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`}
+function setLoc(l){LOC=l;try{l?localStorage.setItem('ap_loc',JSON.stringify(l)):localStorage.removeItem('ap_loc')}catch{}$('#bairro').value='';fillBairros();draw()}
+async function findLoc(v){v=String(v||'').trim();if(!v)return;const c=v.replace(/\D/g,'');
+ if(c.length===8){try{const r=await fetch(`https://viacep.com.br/ws/${c}/json/`).then(x=>x.json());if(r.erro)return alert('CEP não encontrado');return setLoc({cep:c,city:r.localidade,uf:r.uf,district:r.bairro})}catch{return alert('Não foi possível consultar o CEP agora. Digite o nome da cidade.')}}
+ const n=norm(v),st=ALL.find(x=>norm(dOf(x))===n||(x.areas||[]).some(a=>norm(a)===n));
+ if(st)return setLoc({district:v,city:st.city||''});setLoc({city:v})}
+function fillBairros(){const pool=LOC&&LOC.city?ALL.filter(x=>tier(x)<2):ALL;const bs=[...new Set(pool.map(dOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ $('#bairro').innerHTML='<option value="">Todos os bairros</option>'+bs.map(b=>`<option>${esc(b)}</option>`).join('')}
 async function load(){
  try{const r=await fetch(API+'/rest/v1/rpc/vitrine_list',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'});
   if(!r.ok)throw new Error();ALL=await r.json();ALL.forEach(x=>{x.st=openStatus(x)})}
  catch{$('#grid').innerHTML='<div class="empty">Não foi possível carregar as lojas agora. Tente de novo em instantes.</div>';return}
- const bs=[...new Set(ALL.map(x=>bairroOf(x.address)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
- $('#bairro').innerHTML='<option value="">Todos os bairros</option>'+bs.map(b=>`<option>${esc(b)}</option>`).join('');
+ fillBairros();
  draw();
 }
 function filtersHtml(){
@@ -113,29 +137,35 @@ function card(x){
  const modes=[x.delivery?`🛵 Entrega${x.eta?' '+esc(x.eta):''} · ${Number(x.fee)>0?money(x.fee):'grátis'}`:'',x.pickup?'🏃 Retirada':''].filter(Boolean).join(' · ');
  return `<a class="card ${st&&!st.open?'closed':''}" href="${url}">
   <div class="cover">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ini">${esc((x.name||'?')[0])}</div>`}
+   ${LOC&&tier(x)===0?`<span class="near">${LOC.district&&norm(dOf(x))===norm(LOC.district)?'No seu bairro':'Entrega no seu bairro'}</span>`:''}
    ${st?`<span class="tag ${st.open?'':'off'}">${st.open?'Aberto':'Fechado'}</span>`:''}
    <div class="logo">${x.logo?`<img src="${esc(x.logo)}" alt="">`:esc((x.name||'?')[0])}</div></div>
   <div class="body"><h2>${esc(x.name)}</h2>
    ${st?`<div class="st ${st.open?'open':'closed'}">● ${esc(st.txt)}</div>`:''}
    <div class="meta">${modes}${Number(x.minOrder)>0&&x.delivery?` · mínimo ${money(x.minOrder)}`:''}</div>
-   ${x.address?`<div class="meta">📍 ${esc(x.address)}</div>`:''}
+   ${[x.address,x.district,x.city].some(Boolean)?`<div class="meta">📍 ${esc([x.address,x.district].filter(Boolean).join(' · '))}${x.city?' · '+esc(x.city):''}</div>`:''}
    ${(x.top||[]).length?`<div class="top">🔥 Mais pedidos: ${esc(x.top.join(', '))}</div>`:''}
    <div class="go">Ver cardápio e pedir →</div></div></a>`;
 }
 function draw(){
  $('#filters').innerHTML=filtersHtml();
  const q=norm($('#q').value.trim()),b=$('#bairro').value;
- const list=ALL.filter(x=>(!F.open||(x.st&&x.st.open))&&(!F.del||x.delivery)&&(!F.pick||x.pickup)&&(!F.cat||(x.categories||[]).includes(F.cat))&&(!b||bairroOf(x.address)===b)
+ const list=ALL.filter(x=>(!F.open||(x.st&&x.st.open))&&(!F.del||x.delivery)&&(!F.pick||x.pickup)&&(!F.cat||(x.categories||[]).includes(F.cat))&&(!b||dOf(x)===b)
    &&(!q||norm([x.name,x.address,(x.categories||[]).join(' '),(x.top||[]).join(' ')].join(' ')).includes(q)))
-  .sort((a,c)=>((c.st?.open?1:0)-(a.st?.open?1:0))||a.name.localeCompare(c.name,'pt-BR'));
+  .sort((a,c)=>(tier(a)-tier(c))||((c.st?.open?1:0)-(a.st?.open?1:0))||a.name.localeCompare(c.name,'pt-BR'));
  $('#count').textContent=ALL.length?`${list.length} loja(s)${F.open?' abertas agora':''}`:'';
- $('#grid').innerHTML=list.length?list.map(card).join(''):ALL.length?'<div class="empty">Nenhuma loja com esses filtros. Tente tirar algum filtro.</div>'
+ $('#loc').innerHTML=locHtml();
+ const T=[['No seu bairro','entregam ou ficam no seu bairro'],['Na sua cidade',''],[LOC?'Mais longe':'','']];
+ const grouped=LOC?[0,1,2].map(t=>{const l=list.filter(x=>tier(x)===t);return l.length?`<h2 class="sec">${T[t][0]}${T[t][1]?`<small>${T[t][1]}</small>`:''}</h2>`+l.map(card).join(''):''}).join(''):list.map(card).join('');
+ if(LOC&&list.length&&!list.some(x=>tier(x)<2)){}
+ $('#grid').innerHTML=list.length?(LOC&&!list.some(x=>tier(x)<2)?`<div class="empty"><b>Ainda não temos lojas em ${esc(LOC.district||LOC.city)}.</b><br>Veja abaixo as mais próximas que já estão no Aqui Pertinho.</div>`:'')+grouped:ALL.length?'<div class="empty">Nenhuma loja com esses filtros. Tente tirar algum filtro.</div>'
   :'<div class="empty"><b>Estamos chegando no seu bairro!</b><br>As primeiras lojas aparecem aqui em breve. Tem uma lanchonete? Anuncie com a gente aqui embaixo.</div>';
 }
 $('#filters').addEventListener('click',e=>{const k=e.target.closest('.chip')?.dataset.k;if(!k)return;
  if(k==='open')F.open=!F.open;else if(k==='del')F.del=!F.del;else if(k==='pick')F.pick=!F.pick;else{const c=k.slice(4);F.cat=F.cat===c?'':c}draw()});
 $('#q').addEventListener('input',draw);$('#bairro').addEventListener('change',draw);
 setInterval(()=>{ALL.forEach(x=>{x.st=openStatus(x)});if(ALL.length)draw()},60000);
+$('#loc').innerHTML=locHtml();
 load();
 </script>
 </body>
